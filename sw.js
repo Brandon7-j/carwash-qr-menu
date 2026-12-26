@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = "carwash-menu-v2";
+﻿const CACHE_NAME = "carwash-menu-v3";
 const CORE_ASSETS = ["./", "./index.html", "./logo.png"];
 
 self.addEventListener("install", (event) => {
@@ -38,4 +38,5 @@ self.addEventListener("fetch", (event) => {
     })
   );
 });
+
 

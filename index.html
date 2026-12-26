@@ -9,38 +9,42 @@
   <link rel="apple-touch-icon" href="./logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="antialiased pb-20 transition-colors duration-200">
+<body class="antialiased overflow-x-hidden pb-32 transition-colors duration-200">
 
   <!-- Sticky Header (30% Secondary) -->
   <header id="app-header" class="sticky top-0 z-30 shadow-md transition-colors duration-200">
-    <div class="max-w-md mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-3">
+    <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
         <img
           src="./logo.png"
           alt="Business Logo"
           class="w-11 h-11 rounded-xl bg-white p-0.5 object-cover object-top shadow-sm shrink-0"
         />
-        <div>
-          <h1 id="biz-name" class="text-lg font-extrabold tracking-tight leading-tight"></h1>
-          <p id="biz-location" class="text-xs opacity-80"></p>
+        <div class="min-w-0">
+          <h1 id="biz-name" class="text-base font-extrabold tracking-tight leading-tight truncate"></h1>
+          <p id="biz-location" class="text-xs opacity-80 truncate"></p>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <span id="offline-badge" class="hidden text-[10px] font-bold uppercase px-2 py-1 rounded-full">
-          Offline Ready
-        </span>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span id="bay-badge" class="hidden text-[10px] font-extrabold uppercase px-2 py-1 rounded-full"></span>
+        <span id="offline-badge" class="hidden text-[10px] font-bold uppercase px-2 py-1 rounded-full">Offline</span>
         <button
           id="theme-toggle-btn"
           type="button"
-          class="hidden text-[11px] font-bold px-2.5 py-1.5 rounded-lg border transition active:scale-95"
-        >
-          Switch Theme
-        </button>
+          class="hidden min-h-[36px] text-[11px] font-bold px-2.5 py-1 rounded-lg border transition active:scale-95"
+        ></button>
+      </div>
+    </div>
+
+    <!-- Sticky Vehicle Tabs (Pinned under Header) -->
+    <div id="sticky-tabs-bar" class="border-t transition-colors duration-200">
+      <div class="max-w-md mx-auto px-4 py-2">
+        <div id="vehicle-tabs" class="grid grid-cols-3 gap-1.5 p-1 rounded-xl"></div>
       </div>
     </div>
   </header>
 
-  <main class="max-w-md mx-auto px-4 pt-4 space-y-5">
+  <main class="max-w-md mx-auto px-4 pt-4 space-y-4">
 
     <!-- M-Pesa Till Card (10% Accent CTA) -->
     <section id="till-card" class="rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3 transition-colors duration-200">
@@ -51,54 +55,105 @@
       <button
         id="copy-till-btn"
         type="button"
-        class="shrink-0 active:scale-95 transition font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-sm"
+        class="shrink-0 min-h-[44px] active:scale-95 transition font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-sm"
       >
         Tap to Copy
       </button>
     </section>
 
-    <!-- Vehicle Type Tabs -->
+    <!-- Live Search Bar -->
     <section>
-      <p id="tabs-label" class="text-xs font-bold uppercase tracking-wider mb-2">Select Your Vehicle</p>
-      <div id="vehicle-tabs" class="grid grid-cols-3 gap-2 p-1.5 rounded-xl transition-colors duration-200"></div>
+      <div class="relative">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search service (e.g. Engine, Vacuum, Buffing)..."
+          class="w-full min-h-[44px] pl-4 pr-10 py-2.5 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 transition"
+        />
+        <button
+          id="clear-search-btn"
+          type="button"
+          class="hidden absolute right-2 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] text-xs font-bold rounded-lg opacity-70 hover:opacity-100"
+        >
+          ✕
+        </button>
+      </div>
     </section>
 
     <!-- Price List Container -->
     <section>
       <div class="flex items-center justify-between mb-2.5">
         <h2 id="active-category-title" class="text-base font-extrabold"></h2>
-        <span id="currency-label" class="text-xs font-medium">Prices in KES</span>
+        <span id="currency-label" class="text-xs font-medium">Tap service to select</span>
       </div>
       <div id="price-list" class="space-y-2.5"></div>
+      <p id="empty-search" class="hidden text-center text-sm py-8 opacity-65">No matching services found.</p>
     </section>
 
-    <!-- Action Buttons -->
+    <!-- Google Review & Direct Inquiry -->
     <section class="pt-2 space-y-2.5">
-      <a
-        id="whatsapp-btn"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex items-center justify-center gap-2 w-full active:scale-[0.99] transition font-extrabold py-3.5 rounded-xl shadow-sm text-sm"
-      >
-        <span>Book / Inquire on WhatsApp</span>
-      </a>
-
       <a
         id="review-btn"
         href="#"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex items-center justify-center gap-2 w-full border font-bold py-3.5 rounded-xl text-sm transition"
+        class="flex items-center justify-center gap-2 w-full min-h-[48px] border font-bold py-3 rounded-xl text-sm transition"
       >
         <span>★ Leave Us a 5-Star Google Review</span>
       </a>
     </section>
 
-    <footer class="text-center text-xs pt-2">
+    <footer class="text-center text-xs pt-1">
       <p id="biz-hours"></p>
     </footer>
   </main>
+
+  <!-- Sticky Floating Cart / Booking Bar -->
+  <div id="floating-cart" class="fixed bottom-0 inset-x-0 z-40 border-t shadow-lg transition-transform duration-200 translate-y-full">
+    <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div>
+        <p id="cart-count" class="text-xs font-bold opacity-80"></p>
+        <p id="cart-total" class="text-lg font-black leading-tight"></p>
+      </div>
+      <button
+        id="open-checkout-btn"
+        type="button"
+        class="min-h-[44px] px-5 py-2.5 rounded-xl font-extrabold text-sm shadow-sm active:scale-95 transition"
+      >
+        Book on WhatsApp →
+      </button>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation & Notes Modal -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div id="modal-panel" class="w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">Confirm Wash Booking</h3>
+        <button id="close-modal-btn" type="button" class="min-w-[36px] min-h-[36px] rounded-lg font-bold text-sm opacity-70 hover:opacity-100">✕</button>
+      </div>
+
+      <div id="modal-summary" class="text-xs space-y-1.5 border-y py-3"></div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="plate-input" class="block text-xs font-bold mb-1">Car Registration / Plate (Optional)</label>
+          <input id="plate-input" type="text" maxlength="15" placeholder="e.g. KDK 123A" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border text-sm uppercase focus:outline-none focus:ring-2" />
+        </div>
+        <div>
+          <label for="notes-input" class="block text-xs font-bold mb-1">Special Instructions (Optional)</label>
+          <textarea id="notes-input" rows="2" maxlength="160" placeholder="e.g. No tyre shine, extra focus on carpets..." class="w-full px-3.5 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2"></textarea>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button id="clear-cart-btn" type="button" class="min-h-[46px] px-4 rounded-xl border text-xs font-bold">Clear</button>
+        <button id="send-whatsapp-btn" type="button" class="flex-1 min-h-[46px] rounded-xl font-extrabold text-sm shadow-sm active:scale-[0.99] transition">
+          Send Order to WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script>
     // ==========================================
@@ -112,115 +167,138 @@
       hours: "Open Mon–Sun: 7:00 AM – 7:00 PM",
       tillNumber: "4128950",
       whatsappNumber: "254700000000", // Format: 2547XXXXXXXX
-      whatsappMessage: "Hello, I would like to book a car wash.",
       googleReviewUrl: "https://g.page/r/YOUR-GOOGLE-LINK/review",
       categories: {
         saloon: {
           label: "Saloon",
           title: "Saloon & Hatchback",
           services: [
-            { name: "Body Wash Only", desc: "Exterior foam wash, tyre shine & wipe down", price: 300 },
-            { name: "Full Wash (Body + Vacuum)", desc: "Exterior wash, interior vacuum, dashboard polish & mat wash", price: 500, popular: true },
-            { name: "Engine Wash", desc: "Safe degreaser clean & dressing", price: 400 },
-            { name: "Underwash", desc: "High-pressure mud & dust removal underneath", price: 400 },
-            { name: "Full Interior Detailing", desc: "Deep seat, roof lining & carpet steam clean", price: 2500 },
-            { name: "Buffing & Wax Polish", desc: "Scratch reduction & glossy paint protection", price: 2000 }
+            { id: "sal-body", name: "Body Wash Only", desc: "Exterior foam wash, tyre shine & wipe down", time: "15 mins", price: 300 },
+            { id: "sal-full", name: "Full Wash (Body + Vacuum)", desc: "Exterior wash, interior vacuum, dashboard polish & mat wash", time: "30 mins", price: 500, popular: true },
+            { id: "sal-eng", name: "Engine Wash", desc: "Safe degreaser clean & dressing", time: "20 mins", price: 400 },
+            { id: "sal-und", name: "Underwash", desc: "High-pressure mud & dust removal underneath", time: "15 mins", price: 400 },
+            { id: "sal-int", name: "Full Interior Detailing", desc: "Deep seat, roof lining & carpet steam clean", time: "2–3 hrs", price: 2500 },
+            { id: "sal-buf", name: "Buffing & Wax Polish", desc: "Scratch reduction & glossy paint protection", time: "1.5 hrs", price: 2000 }
           ]
         },
         suv: {
           label: "SUV / 4x4",
           title: "SUV, 4x4 & Crossover",
           services: [
-            { name: "Body Wash Only", desc: "Exterior foam wash, tyre shine & wipe down", price: 400 },
-            { name: "Full Wash (Body + Vacuum)", desc: "Exterior wash, interior vacuum, dashboard polish & mat wash", price: 700, popular: true },
-            { name: "Engine Wash", desc: "Safe degreaser clean & dressing", price: 500 },
-            { name: "Underwash", desc: "High-pressure mud & dust removal underneath", price: 500 },
-            { name: "Full Interior Detailing", desc: "Deep seat, roof lining & carpet steam clean", price: 3500 },
-            { name: "Buffing & Wax Polish", desc: "Scratch reduction & glossy paint protection", price: 3000 }
+            { id: "suv-body", name: "Body Wash Only", desc: "Exterior foam wash, tyre shine & wipe down", time: "20 mins", price: 400 },
+            { id: "suv-full", name: "Full Wash (Body + Vacuum)", desc: "Exterior wash, interior vacuum, dashboard polish & mat wash", time: "40 mins", price: 700, popular: true },
+            { id: "suv-eng", name: "Engine Wash", desc: "Safe degreaser clean & dressing", time: "25 mins", price: 500 },
+            { id: "suv-und", name: "Underwash", desc: "High-pressure mud & dust removal underneath", time: "20 mins", price: 500 },
+            { id: "suv-int", name: "Full Interior Detailing", desc: "Deep seat, roof lining & carpet steam clean", time: "3 hrs", price: 3500 },
+            { id: "suv-buf", name: "Buffing & Wax Polish", desc: "Scratch reduction & glossy paint protection", time: "2 hrs", price: 3000 }
           ]
         },
         van: {
           label: "Van / Pickup",
           title: "Pickups, Vans & Double Cabs",
           services: [
-            { name: "Body Wash Only", desc: "Exterior foam wash, tyre shine & wipe down", price: 500 },
-            { name: "Full Wash (Body + Vacuum)", desc: "Exterior wash, interior vacuum, dashboard polish & mat wash", price: 800, popular: true },
-            { name: "Engine Wash", desc: "Safe degreaser clean & dressing", price: 600 },
-            { name: "Underwash", desc: "Heavy-duty chassis & mud removal", price: 600 },
-            { name: "Full Interior Detailing", desc: "Deep seat, roof lining & carpet steam clean", price: 4000 },
-            { name: "Buffing & Wax Polish", desc: "Scratch reduction & glossy paint protection", price: 3500 }
+            { id: "van-body", name: "Body Wash Only", desc: "Exterior foam wash, tyre shine & wipe down", time: "25 mins", price: 500 },
+            { id: "van-full", name: "Full Wash (Body + Vacuum)", desc: "Exterior wash, interior vacuum, dashboard polish & mat wash", time: "45 mins", price: 800, popular: true },
+            { id: "van-eng", name: "Engine Wash", desc: "Safe degreaser clean & dressing", time: "25 mins", price: 600 },
+            { id: "van-und", name: "Underwash", desc: "Heavy-duty chassis & mud removal", time: "25 mins", price: 600 },
+            { id: "van-int", name: "Full Interior Detailing", desc: "Deep seat, roof lining & carpet steam clean", time: "3–4 hrs", price: 4000 },
+            { id: "van-buf", name: "Buffing & Wax Polish", desc: "Scratch reduction & glossy paint protection", time: "2.5 hrs", price: 3500 }
           ]
         }
       }
     };
 
-    // 60-30-10 Theme Definitions
     const THEMES = {
       classic: {
-        name: "Executive VIP",
+        name: "VIP Dark",
         metaColor: "#1D4ED8",
         body: "bg-[#FFFFFF] text-slate-900",
         header: "bg-[#1D4ED8] text-white",
+        stickyBar: "bg-[#FFFFFF] border-slate-200",
+        bayBadge: "bg-[#0EA5E9] text-white",
         offlineBadge: "bg-white/15 text-white",
         toggleBtn: "bg-white/10 text-white border-white/30 hover:bg-white/20",
         tillCard: "bg-[#0EA5E9] text-white",
         copyBtn: "bg-[#FFFFFF] text-[#1D4ED8]",
-        tabsLabel: "text-slate-500",
         tabsWrap: "bg-slate-100 border border-slate-200",
         tabActive: "bg-[#1D4ED8] text-white shadow-sm",
         tabInactive: "text-slate-600 hover:text-slate-900",
+        input: "bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 focus:ring-[#0EA5E9]",
         sectionTitle: "text-[#1D4ED8]",
         currency: "text-slate-500",
         card: "bg-[#FFFFFF] border-slate-200",
-        cardPopular: "bg-[#FFFFFF] border-[#0EA5E9] ring-1 ring-[#0EA5E9]/30",
+        cardSelected: "bg-sky-50/70 border-[#1D4ED8] ring-2 ring-[#1D4ED8]/25",
         serviceName: "text-slate-900",
         serviceDesc: "text-slate-500",
         popularBadge: "bg-[#0EA5E9]/15 text-[#0369A1]",
+        timeBadge: "bg-slate-100 text-slate-600",
         price: "text-[#1D4ED8]",
         priceUnit: "text-slate-400",
-        whatsappBtn: "bg-[#0EA5E9] hover:bg-[#0284C7] text-white",
         reviewBtn: "bg-[#FFFFFF] border-[#1D4ED8]/25 text-[#1D4ED8] hover:bg-slate-50",
-        footer: "text-slate-400"
+        footer: "text-slate-400",
+        cartBar: "bg-[#FFFFFF] border-slate-200 text-slate-900",
+        ctaBtn: "bg-[#1D4ED8] hover:bg-blue-800 text-white",
+        modal: "bg-[#FFFFFF] text-slate-900",
+        modalBorder: "border-slate-200"
       },
       executive: {
-        name: "Classic Blue",
+        name: "Classic",
         metaColor: "#09090B",
         body: "bg-[#09090B] text-zinc-100",
         header: "bg-[#18181B] text-white border-b border-zinc-800",
+        stickyBar: "bg-[#09090B] border-zinc-800",
+        bayBadge: "bg-[#EAB308] text-[#09090B]",
         offlineBadge: "bg-[#EAB308]/20 text-[#EAB308]",
         toggleBtn: "bg-zinc-800 text-[#EAB308] border-zinc-700 hover:bg-zinc-700",
         tillCard: "bg-[#EAB308] text-[#09090B]",
         copyBtn: "bg-[#09090B] text-[#EAB308]",
-        tabsLabel: "text-zinc-400",
         tabsWrap: "bg-[#18181B] border border-zinc-800",
         tabActive: "bg-[#EAB308] text-[#09090B] shadow-sm",
         tabInactive: "text-zinc-400 hover:text-white",
+        input: "bg-[#18181B] border-zinc-800 text-white placeholder:text-zinc-500 focus:ring-[#EAB308]",
         sectionTitle: "text-white",
         currency: "text-zinc-400",
         card: "bg-[#18181B] border-zinc-800",
-        cardPopular: "bg-[#18181B] border-[#EAB308] ring-1 ring-[#EAB308]/30",
+        cardSelected: "bg-zinc-900 border-[#EAB308] ring-2 ring-[#EAB308]/30",
         serviceName: "text-white",
         serviceDesc: "text-zinc-400",
         popularBadge: "bg-[#EAB308]/20 text-[#EAB308]",
+        timeBadge: "bg-zinc-800 text-zinc-300",
         price: "text-[#EAB308]",
         priceUnit: "text-zinc-500",
-        whatsappBtn: "bg-[#EAB308] hover:bg-[#CA8A04] text-[#09090B]",
         reviewBtn: "bg-[#18181B] border-zinc-700 text-zinc-200 hover:bg-zinc-800",
-        footer: "text-zinc-500"
+        footer: "text-zinc-500",
+        cartBar: "bg-[#18181B] border-zinc-800 text-white",
+        ctaBtn: "bg-[#EAB308] hover:bg-yellow-500 text-[#09090B]",
+        modal: "bg-[#18181B] text-white",
+        modalBorder: "border-zinc-800"
       }
     };
 
-    let currentTheme = CONFIG.defaultTheme;
-    let activeKey = "saloon";
+    // URL Parameters (?bay=3 & ?theme=executive)
+    const params = new URLSearchParams(window.location.search);
+    const bayParam = params.get("bay") || params.get("table") || params.get("station");
+    const themeParam = params.get("theme");
+
+    let currentTheme = (themeParam && THEMES[themeParam]) ? themeParam : CONFIG.defaultTheme;
+    let activeKey = localStorage.getItem("cw_vehicle") || "saloon";
+    if (!CONFIG.categories[activeKey]) activeKey = "saloon";
+
+    let selectedIds = JSON.parse(localStorage.getItem("cw_cart") || "[]");
+    let searchQuery = "";
 
     // Static Content
     document.getElementById("biz-name").textContent = CONFIG.businessName;
     document.getElementById("biz-location").textContent = CONFIG.location;
     document.getElementById("biz-hours").textContent = CONFIG.hours;
     document.getElementById("till-number").textContent = CONFIG.tillNumber;
-    document.getElementById("whatsapp-btn").href =
-      `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.whatsappMessage)}`;
     document.getElementById("review-btn").href = CONFIG.googleReviewUrl;
+
+    if (bayParam) {
+      const bayEl = document.getElementById("bay-badge");
+      bayEl.textContent = `Bay ${bayParam}`;
+      bayEl.classList.remove("hidden");
+    }
 
     const toggleBtn = document.getElementById("theme-toggle-btn");
     if (CONFIG.showThemeToggle) {
@@ -249,27 +327,85 @@
       setTimeout(() => (copyBtn.textContent = "Tap to Copy"), 2000);
     });
 
+    // Live Search
+    const searchInput = document.getElementById("search-input");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle("hidden", !searchQuery);
+      render();
+    });
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      render();
+    });
+
+    function saveCart() {
+      localStorage.setItem("cw_cart", JSON.stringify(selectedIds));
+    }
+
+    function getSelectedItems() {
+      const all = Object.values(CONFIG.categories).flatMap((c) => c.services);
+      return selectedIds.map((id) => all.find((s) => s.id === id)).filter(Boolean);
+    }
+
+    window.toggleService = function (id) {
+      if (selectedIds.includes(id)) {
+        selectedIds = selectedIds.filter((x) => x !== id);
+      } else {
+        selectedIds.push(id);
+      }
+      saveCart();
+      render();
+    };
+
+    window.selectCategory = function (key) {
+      activeKey = key;
+      localStorage.setItem("cw_vehicle", key);
+      // Keep cart clean per vehicle type
+      selectedIds = [];
+      saveCart();
+      render();
+    };
+
     function applyTheme() {
       const t = THEMES[currentTheme];
       document.getElementById("meta-theme-color").setAttribute("content", t.metaColor);
-      document.body.className = `antialiased pb-20 transition-colors duration-200 ${t.body}`;
+      document.body.className = `antialiased overflow-x-hidden pb-32 transition-colors duration-200 ${t.body}`;
       document.getElementById("app-header").className = `sticky top-0 z-30 shadow-md transition-colors duration-200 ${t.header}`;
+      document.getElementById("sticky-tabs-bar").className = `border-t transition-colors duration-200 ${t.stickyBar}`;
       document.getElementById("till-card").className = `rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3 transition-colors duration-200 ${t.tillCard}`;
-      copyBtn.className = `shrink-0 active:scale-95 transition font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-sm ${t.copyBtn}`;
-      document.getElementById("tabs-label").className = `text-xs font-bold uppercase tracking-wider mb-2 ${t.tabsLabel}`;
-      document.getElementById("vehicle-tabs").className = `grid grid-cols-3 gap-2 p-1.5 rounded-xl transition-colors duration-200 ${t.tabsWrap}`;
+      copyBtn.className = `shrink-0 min-h-[44px] active:scale-95 transition font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-sm ${t.copyBtn}`;
+      document.getElementById("vehicle-tabs").className = `grid grid-cols-3 gap-1.5 p-1 rounded-xl ${t.tabsWrap}`;
+      searchInput.className = `w-full min-h-[44px] pl-4 pr-10 py-2.5 rounded-xl border text-sm font-medium focus:outline-none focus:ring-2 transition ${t.input}`;
       document.getElementById("active-category-title").className = `text-base font-extrabold ${t.sectionTitle}`;
       document.getElementById("currency-label").className = `text-xs font-medium ${t.currency}`;
-      document.getElementById("whatsapp-btn").className = `flex items-center justify-center gap-2 w-full active:scale-[0.99] transition font-extrabold py-3.5 rounded-xl shadow-sm text-sm ${t.whatsappBtn}`;
-      document.getElementById("review-btn").className = `flex items-center justify-center gap-2 w-full border font-bold py-3.5 rounded-xl text-sm transition ${t.reviewBtn}`;
-      document.querySelector("footer").className = `text-center text-xs pt-2 ${t.footer}`;
+      document.getElementById("review-btn").className = `flex items-center justify-center gap-2 w-full min-h-[48px] border font-bold py-3 rounded-xl text-sm transition ${t.reviewBtn}`;
+      document.querySelector("footer").className = `text-center text-xs pt-1 ${t.footer}`;
 
+      const cartEl = document.getElementById("floating-cart");
+      const hiddenClass = cartEl.classList.contains("translate-y-full") ? "translate-y-full" : "translate-y-0";
+      cartEl.className = `fixed bottom-0 inset-x-0 z-40 border-t shadow-lg transition-transform duration-200 ${hiddenClass} ${t.cartBar}`;
+      document.getElementById("open-checkout-btn").className = `min-h-[44px] px-5 py-2.5 rounded-xl font-extrabold text-sm shadow-sm active:scale-95 transition ${t.ctaBtn}`;
+      document.getElementById("modal-panel").className = `w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto ${t.modal}`;
+      document.getElementById("modal-summary").className = `text-xs space-y-1.5 border-y py-3 ${t.modalBorder}`;
+      document.getElementById("plate-input").className = `w-full min-h-[44px] px-3.5 py-2 rounded-xl border text-sm uppercase focus:outline-none focus:ring-2 ${t.input}`;
+      document.getElementById("notes-input").className = `w-full px-3.5 py-2 rounded-xl border text-sm focus:outline-none focus:ring-2 ${t.input}`;
+      document.getElementById("clear-cart-btn").className = `min-h-[46px] px-4 rounded-xl border text-xs font-bold ${t.modalBorder}`;
+      document.getElementById("send-whatsapp-btn").className = `flex-1 min-h-[46px] rounded-xl font-extrabold text-sm shadow-sm active:scale-[0.99] transition ${t.ctaBtn}`;
+
+      const bayEl = document.getElementById("bay-badge");
+      if (!bayEl.classList.contains("hidden")) {
+        bayEl.className = `text-[10px] font-extrabold uppercase px-2 py-1 rounded-full ${t.bayBadge}`;
+      }
       const badge = document.getElementById("offline-badge");
-      const isHidden = badge.classList.contains("hidden");
-      badge.className = `${isHidden ? "hidden" : ""} text-[10px] font-bold uppercase px-2 py-1 rounded-full ${t.offlineBadge}`;
-
+      if (!badge.classList.contains("hidden")) {
+        badge.className = `text-[10px] font-bold uppercase px-2 py-1 rounded-full ${t.offlineBadge}`;
+      }
       if (CONFIG.showThemeToggle) {
-        toggleBtn.className = `text-[11px] font-bold px-2.5 py-1.5 rounded-lg border transition active:scale-95 ${t.toggleBtn}`;
+        toggleBtn.className = `min-h-[36px] text-[11px] font-bold px-2.5 py-1 rounded-lg border transition active:scale-95 ${t.toggleBtn}`;
         toggleBtn.textContent = t.name;
       }
     }
@@ -277,6 +413,7 @@
     function render() {
       const t = THEMES[currentTheme];
 
+      // Tabs
       document.getElementById("vehicle-tabs").innerHTML = Object.entries(CONFIG.categories)
         .map(([key, cat]) => {
           const isActive = key === activeKey;
@@ -284,7 +421,7 @@
             <button
               type="button"
               onclick="selectCategory('${key}')"
-              class="py-2.5 px-2 rounded-lg text-xs font-bold transition ${
+              class="min-h-[40px] px-2 rounded-lg text-xs font-bold transition ${
                 isActive ? t.tabActive : t.tabInactive
               }"
             >
@@ -294,39 +431,106 @@
         })
         .join("");
 
+      // Filtered Services
       const current = CONFIG.categories[activeKey];
       document.getElementById("active-category-title").textContent = current.title;
-      document.getElementById("price-list").innerHTML = current.services
-        .map(
-          (item) => `
-          <div class="border rounded-xl p-3.5 flex items-start justify-between gap-3 transition-colors ${
-            item.popular ? t.cardPopular : t.card
-          }">
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="font-bold text-sm ${t.serviceName}">${item.name}</h3>
-                ${
-                  item.popular
-                    ? `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${t.popularBadge}">Popular</span>`
-                    : ""
-                }
+
+      const filtered = current.services.filter(
+        (item) =>
+          !searchQuery ||
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.desc.toLowerCase().includes(searchQuery)
+      );
+
+      document.getElementById("empty-search").classList.toggle("hidden", filtered.length > 0);
+
+      document.getElementById("price-list").innerHTML = filtered
+        .map((item) => {
+          const isSelected = selectedIds.includes(item.id);
+          return `
+            <button
+              type="button"
+              onclick="toggleService('${item.id}')"
+              class="w-full text-left border rounded-xl p-3.5 flex items-start justify-between gap-3 transition active:scale-[0.99] ${
+                isSelected ? t.cardSelected : t.card
+              }"
+            >
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <h3 class="font-bold text-sm ${t.serviceName}">${item.name}</h3>
+                  ${item.popular ? `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${t.popularBadge}">Popular</span>` : ""}
+                </div>
+                <p class="text-xs mt-1 leading-relaxed ${t.serviceDesc}">${item.desc}</p>
+                <div class="flex items-center gap-2 mt-2">
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md ${t.timeBadge}">⏱ ${item.time}</span>
+                  ${isSelected ? `<span class="text-[10px] font-extrabold uppercase ${t.price}">✓ Selected</span>` : ""}
+                </div>
               </div>
-              <p class="text-xs mt-0.5 leading-relaxed ${t.serviceDesc}">${item.desc}</p>
-            </div>
-            <div class="shrink-0 text-right">
-              <span class="text-base font-black ${t.price}">${item.price.toLocaleString()}</span>
-              <span class="block text-[10px] font-semibold ${t.priceUnit}">KES</span>
-            </div>
-          </div>
-        `
-        )
+              <div class="shrink-0 text-right">
+                <span class="text-base font-black ${t.price}">${item.price.toLocaleString()}</span>
+                <span class="block text-[10px] font-semibold ${t.priceUnit}">KES</span>
+              </div>
+            </button>
+          `;
+        })
         .join("");
+
+      // Update Floating Cart Bar
+      const items = getSelectedItems();
+      const total = items.reduce((sum, i) => sum + i.price, 0);
+      const cartEl = document.getElementById("floating-cart");
+
+      if (items.length > 0) {
+        document.getElementById("cart-count").textContent = `${items.length} service${items.length > 1 ? "s" : ""} • ${current.label}`;
+        document.getElementById("cart-total").textContent = `KES ${total.toLocaleString()}`;
+        cartEl.classList.remove("translate-y-full");
+        cartEl.classList.add("translate-y-0");
+      } else {
+        cartEl.classList.add("translate-y-full");
+        cartEl.classList.remove("translate-y-0");
+      }
     }
 
-    window.selectCategory = function (key) {
-      activeKey = key;
+    // Modal Logic
+    const modal = document.getElementById("checkout-modal");
+    document.getElementById("open-checkout-btn").addEventListener("click", () => {
+      const items = getSelectedItems();
+      const total = items.reduce((sum, i) => sum + i.price, 0);
+      document.getElementById("modal-summary").innerHTML =
+        items
+          .map((i) => `<div class="flex justify-between"><span>${i.name}</span><span class="font-bold">KES ${i.price.toLocaleString()}</span></div>`)
+          .join("") +
+        `<div class="flex justify-between pt-2 font-extrabold text-sm"><span>Total</span><span>KES ${total.toLocaleString()}</span></div>`;
+      modal.classList.remove("hidden");
+    });
+
+    document.getElementById("close-modal-btn").addEventListener("click", () => modal.classList.add("hidden"));
+    document.getElementById("clear-cart-btn").addEventListener("click", () => {
+      selectedIds = [];
+      saveCart();
+      modal.classList.add("hidden");
       render();
-    };
+    });
+
+    document.getElementById("send-whatsapp-btn").addEventListener("click", () => {
+      const items = getSelectedItems();
+      if (!items.length) return;
+      const total = items.reduce((sum, i) => sum + i.price, 0);
+      const plate = document.getElementById("plate-input").value.trim().toUpperCase();
+      const notes = document.getElementById("notes-input").value.trim();
+      const vehicle = CONFIG.categories[activeKey].label;
+
+      let msg = `Hello ${CONFIG.businessName}, I'd like to book a wash:\n`;
+      if (bayParam) msg += `• Bay: ${bayParam}\n`;
+      msg += `• Vehicle: ${vehicle}\n`;
+      if (plate) msg += `• Plate: ${plate}\n`;
+      msg += `\nServices:\n` + items.map((i) => `- ${i.name} (KES ${i.price.toLocaleString()})`).join("\n");
+      msg += `\n\nTotal: KES ${total.toLocaleString()}`;
+      if (notes) msg += `\nNotes: ${notes}`;
+
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      modal.classList.add("hidden");
+    });
 
     applyTheme();
     render();
@@ -338,6 +542,7 @@
           .register("./sw.js")
           .then(() => {
             document.getElementById("offline-badge").classList.remove("hidden");
+            applyTheme();
           })
           .catch(() => {});
       });
@@ -345,5 +550,3 @@
   </script>
 </body>
 </html>
-
-
