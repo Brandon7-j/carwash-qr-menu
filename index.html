@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1D4ED8" id="meta-theme-color" />
   <title>Sparkle Auto Spa | Digital Price List</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="antialiased pb-20 transition-colors duration-200">
@@ -12,9 +14,16 @@
   <!-- Sticky Header (30% Secondary) -->
   <header id="app-header" class="sticky top-0 z-30 shadow-md transition-colors duration-200">
     <div class="max-w-md mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
-      <div>
-        <h1 id="biz-name" class="text-lg font-extrabold tracking-tight leading-tight"></h1>
-        <p id="biz-location" class="text-xs opacity-80"></p>
+      <div class="flex items-center gap-3">
+        <img
+          src="./logo.png"
+          alt="Business Logo"
+          class="w-11 h-11 rounded-xl bg-white p-1 object-contain shadow-sm shrink-0"
+        />
+        <div>
+          <h1 id="biz-name" class="text-lg font-extrabold tracking-tight leading-tight"></h1>
+          <p id="biz-location" class="text-xs opacity-80"></p>
+        </div>
       </div>
       <div class="flex items-center gap-2">
         <span id="offline-badge" class="hidden text-[10px] font-bold uppercase px-2 py-1 rounded-full">
@@ -336,3 +345,4 @@
   </script>
 </body>
 </html>
+
